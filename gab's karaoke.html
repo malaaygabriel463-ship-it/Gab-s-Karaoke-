@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gab's Karaoke</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        gab's karaoke
+      </div>
+      <div class="top-actions">
+        <span class="local-badge">Files stay on your device</span>
+        <button class="icon-button" id="fullscreenButton" title="Toggle fullscreen">⛶</button>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <p class="eyebrow">Gab's little stage</p>
+          <h1>Make it a sing-along.</h1>
+        </div>
+      </section>
+      <section class="workspace">
+        <div>
+          <section class="stage" id="stage">
+            <video class="stage-video" id="stageVideo" muted preload="metadata" playsinline></video>
+            <div class="stage-top">
+              <div class="track-label">
+                <div class="album-art">♫</div>
+                <div>
+                  <div class="track-name" id="trackName">Your next favorite song</div>
+                  <div class="track-artist" id="trackArtist">No song selected</div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-footer">
+              <span id="syncStatus">Waiting for your song</span>
+              <span>Sing like nobody's listening</span>
+            </div>
+          </section>
+          <section class="player">
+            <div class="progress-wrap">
+              <span class="time" id="currentTime">0:00</span>
+              <input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek">
+              <span class="time" id="duration">0:00</span>
+            </div>
+            <div class="transport">
+              <button class="transport-button" id="backButton" title="Previous song">◀</button>
+              <button class="play-button" id="playButton" aria-label="Play">▶</button>
+              <button class="transport-button" id="forwardButton" title="Next song">▶</button>
+            </div>
+            <div class="player-bottom">
+              <div class="volume"><span>Vol</span><input id="volumeBar" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume"></div>
+              <span class="player-note">Made for your voice ✦</span>
+            </div>
+          </section>
+          <a class="free-vip-link" href="vip.html">FREE VIP</a>
+        </div>
+        <aside class="side-panel">
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <div class="card-title">Playlist</div>
+                <p class="card-subtitle" id="playlistCount">0 songs</p>
+              </div>
+              <button class="mini-button" id="clearPlaylist" type="button">Clear</button>
+            </div>
+            <div class="playlist-list" id="playlistList">
+              <div class="playlist-empty">Playlist is empty</div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <div class="card-title">Karaoke score</div>
+              </div>
+            </div>
+            <div class="score-box" role="status" aria-live="polite">
+              <span class="score-value" id="scoreValue">—</span>
+              <span class="score-total">/ 100</span>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <video id="media" playsinline preload="metadata"></video>
+  <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+</body>
+</html>
